@@ -10,7 +10,10 @@
 <% if @media then %>
   <% @media.each do |m| %>
     <% if m["type"] == "Photo" then %>
-      <%= image_tag m["src"]["tiny"], width: 280, height: 200, alt: m["alt"] %>
+      <div>
+        <%= image_tag m["src"]["tiny"], width: 280, height: 200, alt: m["alt"] %>
+        Photo by <%= link_to m["photographer"], m["photographer_url"] %> on Pexels
+      </div>
     <% end %>
   <% end %>
 <% end %>
