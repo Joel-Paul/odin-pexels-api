@@ -1,0 +1,11 @@
+<h1>Pexels API</h1>
+
+<%= form_with method: :get do |f| %>
+  <%= f.label :collection_id %>
+  <%= f.search_field :collection_id %>
+  <%= f.submit "Search" %>
+<% end %>
+
+<% if @media then %>
+  <%= @media %>
+<% end %>

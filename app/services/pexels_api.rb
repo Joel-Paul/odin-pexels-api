@@ -7,7 +7,7 @@ class PexelsAPI
     @auth = { Authorization: api_key }
   end
 
-  def collection(project_id, type = "", sort = "asc", page = 1, per_page = 15)
-    self.class.get("/collections/#{project_id}?type=#{type}?sort=#{sort}?page=#{page}?per_page=#{per_page}", @auth)
+  def collection(collection_id, type = "", sort = "asc", page = 1, per_page = 15)
+    self.class.get("/collections/#{collection_id}?type=#{type}?sort=#{sort}?page=#{page}?per_page=#{per_page}", headers: @auth)["media"]
   end
 end
